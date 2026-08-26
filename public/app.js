@@ -10,6 +10,7 @@ const listEl = document.getElementById('expense-list');
 const monthSelect = document.getElementById('month-select');
 const sendButton = document.getElementById('send-button');
 const statusEl = document.getElementById('status');
+const graphEl = document.getElementById('breakdown-graph');
 
 let expenses = loadExpenses();
 
@@ -94,7 +95,10 @@ sendButton.addEventListener('click', async () => {
   });
 
   try {
-    await sendMonthlyBreakdown(breakdown);
+    const graphBlob = await sendMonthlyBreakdown(breakdown);
+    if (graphEl.src) URL.revokeObjectURL(graphEl.src);
+    graphEl.src = URL.createObjectURL(graphBlob);
+    graphEl.hidden = false;
     statusEl.textContent = 'Sent! Breakdown is with the backend.';
     statusEl.className = 'status status-ok';
     trackEvent('send_monthly_breakdown_success', { month: monthSelect.value });

@@ -125,3 +125,10 @@ ul {
 .status-ok { color: var(--ok); }
 .status-warn { color: var(--warn); }
 .status-error { color: var(--error); }
+
+#breakdown-graph {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  border-radius: 8px;
+}
