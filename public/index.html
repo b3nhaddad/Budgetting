@@ -2,9 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Budgeting App</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Welcome to Budgeting App</h1>
+  <main>
+    <h1>Budgeting App</h1>
+
+    <section class="panel">
+      <form id="expense-form">
+        <div class="field-row">
+          <input id="category" type="text" placeholder="Category (e.g. Groceries)" required />
+        </div>
+        <div class="field-row">
+          <input id="amount" type="number" step="0.01" min="0" placeholder="Amount" required />
+          <input id="date" type="date" required />
+        </div>
+        <button type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <ul id="expense-list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="send-row">
+        <select id="month-select"></select>
+        <button id="send-button" type="button">Send monthly breakdown</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
